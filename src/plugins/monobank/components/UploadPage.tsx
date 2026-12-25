@@ -33,6 +33,7 @@ export const UploadPage: React.FC<UploadPageProps> = ({ uploadData }) => {
 
     const {
         data: transactions,
+        currencyCode: transactionsCurrencyCode,
         isLoading: isTransactionsLoading,
         fetch: transactionsFetch,
         error: transactionsError,
@@ -122,8 +123,11 @@ export const UploadPage: React.FC<UploadPageProps> = ({ uploadData }) => {
                         </Typography>
                     )}
 
-                    {transactions && (
-                        <TransactionsList transactions={transactions} />
+                    {transactions && transactionsCurrencyCode !== null && (
+                        <TransactionsList
+                            transactions={transactions}
+                            currencyCode={transactionsCurrencyCode}
+                        />
                     )}
                 </Stack>
             </Grid>

@@ -5,9 +5,11 @@ import ListItem from '@mui/material/ListItem'
 import ListItemText from '@mui/material/ListItemText'
 
 import { MonoAPITransaction } from '../types'
+import { currency } from '../../../utils'
 
 interface TransactionsListProps {
     transactions: MonoAPITransaction[]
+    currencyCode: number
 }
 
 function formatMinorUnitsToMajor(minorUnits: number): string {
@@ -22,7 +24,12 @@ function formatUnixSecondsToDateString(unixSeconds: number): string {
 
 export const TransactionsList: React.FC<TransactionsListProps> = ({
     transactions,
+    currencyCode,
 }) => {
+    const currencyLabel =
+        currency.getSymbolByNumCode(currencyCode) ??
+        currency.numToAlpha(currencyCode)
+
     return (
         <>
             <Typography variant="h6" component="h3" gutterBottom>
@@ -35,7 +42,7 @@ export const TransactionsList: React.FC<TransactionsListProps> = ({
                     const isIncome = transaction.amount > 0
                     const amountText = `${
                         isIncome ? '+' : ''
-                    }${formatMinorUnitsToMajor(transaction.amount)}`
+                    }${formatMinorUnitsToMajor(transaction.amount)} ${currencyLabel}`
 
                     return (
                         <ListItem key={transaction.id} divider>

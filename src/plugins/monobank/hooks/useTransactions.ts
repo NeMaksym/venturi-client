@@ -5,6 +5,8 @@ import { MonoAPIClientInfo, MonoAPITransaction } from '../types'
 
 interface UseTransactionsState {
     data: MonoAPITransaction[] | null
+    // Currency of the account the data was fetched for
+    currencyCode: number | null
     isLoading: boolean
     error: string | null
 }
@@ -46,6 +48,7 @@ function fetchTransactions({
 
 const DEFAULT_STATE: UseTransactionsState = {
     data: null,
+    currencyCode: null,
     isLoading: false,
     error: null,
 }
@@ -82,6 +85,7 @@ export function useTransactions(): UseTransactionsReturn {
 
                 setState({
                     data,
+                    currencyCode: account.currencyCode,
                     isLoading: false,
                     error: null,
                 })
@@ -93,6 +97,7 @@ export function useTransactions(): UseTransactionsReturn {
 
                 setState({
                     data: null,
+                    currencyCode: null,
                     isLoading: false,
                     error: errorMessage,
                 })
