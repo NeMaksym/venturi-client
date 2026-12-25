@@ -27,12 +27,13 @@ export function toSourceTransactions(
         ...pick(transaction, [
             'description',
             'amount',
-            'currencyCode',
             'commissionRate',
             'mcc',
             'hold',
             'comment',
         ]),
+        // "amount" is in the account currency, so it must be paired with the account's code
+        currencyCode: account.currencyCode,
         originalId: transaction.id,
         time: transaction.time * 1000,
         operation: {
